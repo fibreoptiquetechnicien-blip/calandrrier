@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendrier de l’Avent ✨</title>
+<style>
+  
+/* id et mot de passe */
+
+.login-popup {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 30;
+}
+
+.login-box {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+.login-box input {
+  display: block;
+  margin: 10px auto;
+  padding: 10px;
+  width: 200px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.login-box button {
+  background: #2b8a3e;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+
+
+
+
+
+  
+/* 🎆 BARRE BONNE ANNÉE AVEC LOGO */
+.newyear-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(90deg, #ff0000, #ffcc00, #00ff00, #00ccff, #ff00ff, #ff0000);
+  color: white;
+  font-weight: bold;
+  font-size: 1.2em;
+  padding: 10px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  z-index: 20;
+  box-shadow: 0 -2px 10px rgba(255,255,255,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.newyear-content {
+  display: inline-flex;
+  align-items: center;
+  animation: scrollText 15s linear infinite;
+  padding-left: 100%;
+}
+
+.newyear-logo {
+  height: 40px;
+  margin-right: 15px;
+}
+
+@keyframes scrollText {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+
+
+
+.star {
+  position: fixed;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s infinite ease-in-out;
+  z-index: 0;
+}
+  body {
+    background: linear-gradient(to bottom, #dde8dd, #90c5f7 50%, #059e1e 90%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    font-family: sans-serif;
+  }
+  .hat {
+  position: absolute;
+  top: -20%; 
+  left: 25%;
+  width: 50%;
+  height: auto;
+  transform-origin: top center;
+  animation: swing 2s ease-in-out infinite, glow 1s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.logo-container {
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  z-index: 5;
+}
+
+@keyframes swing {
+  0% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+  100% { transform: rotate(-10deg); }
+}
+
+.logo {
+  width: 200px;
+  max-width: 50vw;
+  height: auto;
+  transform-origin: top center;
+  animation: swing 2s ease-in-out infinite, glow 1s ease-in-out infinite;
+}
+
+  .tree-container {
+    position: relative;
+    width: 90vw;
+    max-width: 500px;
+    aspect-ratio: 2/3;
+    background: url('./image/1.png') no-repeat center center;
+    background-size: contain;
+    z-index: 1;
+  }
+
+  .button {
+    position: absolute;
+    width: 10%;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    border: 2px solid rgb(255, 255, 255);
+    background-color: rgba(255,255,255,0.8);
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(255,255,255,0.8);
+    animation: blink 2s infinite ease-in-out;
+    transition: transform 0.2s, background-color 0.3s;
+  }
+
+  .button:hover {
+    transform: scale(1.2);
+    background-color: white;
+    color: black;
+  }
+
+  @keyframes blink {
+    0%, 100% { box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+    50% { box-shadow: 0 0 25px rgba(255,255,255,1); }
+  }
+
+  .button24 {
+    background-color: gold;
+    color: white;
+    box-shadow: 0 0 25px gold;
+    animation: blinkGold 1.8s infinite ease-in-out;
+  }
+
+  @keyframes blinkGold {
+    0%, 100% { box-shadow: 0 0 15px gold; }
+    50% { box-shadow: 0 0 35px white; }
+  }
+
+  .popup {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+  }
+
+  .popup-content {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 300px;
+  }
+
+  .popup button {
+    margin-top: 15px;
+    background: crimson;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .snowflake {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 1em;
+    pointer-events: none;
+    user-select: none;
+    animation: fall linear infinite;
+    opacity: 0.9;
+    z-index: 0;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0.6; }
+  }
+
+  /* 🎆 BARRE BONNE ANNÉE */
+  .newyear-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #ff0000, #ffd900, #eaff00, #3cff00, #ffb700, #ff0000);
+    color: white;
+    font-weight: bold;
+    font-size: 1.2em;
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    z-index: 20;
+    box-shadow: 0 -2px 10px rgba(255,255,255,0.7);
+  }
+
+  .newyear-text {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scrollText 15s linear infinite;
+  }
+
+  @keyframes scrollText {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+</style>
+</head>
+<body>
+
+    
+
+<div class="login-popup" id="login-popup">
+  <div class="login-box">
+    <h2>Connexion</h2>
+    <input type="text" id="username" placeholder="Identifiant">
+    <input type="password" id="password" placeholder="Mot de passe">
+    <button onclick="checkLogin()">Se connecter</button>
+    <p id="login-message" style="color:red; display:none;">Identifiants incorrects</p>
+  </div>
+</div>
+
+
+
+
+ <div class="logo-container">
+   <img src="./image/3.png" alt="Chapeau" class="hat">
+    <img src="./image/2.png" alt="Logo" class="logo">
+  </div>
+<div class="tree-container" id="tree"></div>
+
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h3 id="popup-title">Jour X</h3>
+    <p id="popup-message"></p>
+    <button onclick="closePopup()">Fermer</button>
+  </div>
+</div>
+
+<!-- 🎆 BARRE DE BONNE ANNÉE AVEC LOGO -->
+<div class="newyear-bar">
+  <div class="newyear-content">
+    <img src="./image/2.png" alt="Logo" class="newyear-logo">Joyeux Noël ! 🎄✨
+     <img src="./image/2.png" alt="Logo" class="newyear-logo">Bonne année 2026 ! 🎉🎊  <img src="./image/2.png" alt="Logo" class="newyear-logo">
+      ✨
+  
+    Que cette nouvelle année soit remplie de joie, de santé et de belles surprises ✨<img src="./image/2.png" alt="Logo" class="newyear-logo">
+  </div>
+</div>
+</div> 
+</div>
+</div>
+<script>
+const tree = document.getElementById('tree');
+
+const messages = [
+  "Joyeux début de l’Avent 🎅", "Un sourire rend la journée plus belle 😊", "Pense à quelqu’un que tu aimes 💖",
+  "Un chocolat chaud t’attend ☕", "Fais une bonne action aujourd’hui 🤝", "Chante un chant de Noël 🎶",
+  "Regarde un film de Noël 📺", "Offre un compliment 💬", "Décore ta maison 🎁", "Prends un moment pour toi 🌟",
+  "Écris une carte à quelqu’un 💌", "Câline ton animal 🐾", "Lis un conte de Noël 📖", "Allume une bougie 🕯️",
+  "Fais une photo festive 📸", "Prépare un dessert 🍪", "Fais un vœu 🌠", "Écoute ta chanson préférée 🎵",
+  "Envoie un message gentil 💬", "Regarde les lumières de Noël ✨", "Raconte une blague 🎭", "Dessine un sapin 🎨",
+  "Respire profondément 🌬️", "Joyeux Noël 🎄"
+];
+
+const positions = [
+  [20, 68], [50, 76], [16, 78], [78, 78],
+  [30, 75], [68, 74], [40, 72], [52, 69],
+  [62, 66], [30, 63], [42, 59], [58, 59],
+  [26, 56], [66, 53], [30, 47], [50, 48],
+  [60, 45], [32, 36], [44, 40], [56, 37],
+  [34, 28], [56, 28], [46, 21], [45, 7]
+];
+
+// 📅 Date actuelle
+const today = new Date();
+const year = 2025;
+const month = 10; // Décembre (index 11)
+const currentDay = (today.getFullYear() === year && today.getMonth() === month)
+  ? today.getDate()
+  : 0;
+
+// Création des boutons
+for (let i = 1; i <= 24; i++) {
+  const btn = document.createElement('button');
+  btn.className = 'button';
+  if (i === 24) btn.classList.add('button24');
+  btn.style.left = `${positions[i-1][0]}%`;
+  btn.style.top = `${positions[i-1][1]}%`;
+  btn.textContent = i;
+
+  if (i > currentDay) {
+    btn.disabled = true;
+    btn.style.opacity = "0.5";
+    btn.style.cursor = "not-allowed";
+    btn.style.boxShadow = "none";
+  } else {
+    btn.onclick = () => openPopup(i);
+  }
+
+  tree.appendChild(btn);
+}
+
+function openPopup(day) {
+  document.getElementById('popup-title').textContent = `Jour ${day}`;
+  document.getElementById('popup-message').textContent = messages[day - 1];
+  document.getElementById('popup').style.display = 'flex';
+}
+
+function closePopup() {
+  document.getElementById('popup').style.display = 'none';
+}
+
+function createSnowflake() {
+  const snowflake = document.createElement('div');
+  snowflake.classList.add('snowflake');
+  snowflake.textContent = '❄';
+  snowflake.style.left = Math.random() * 100 + 'vw';
+  snowflake.style.fontSize = (Math.random() * 14 + 10) + 'px';
+  snowflake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+  document.body.appendChild(snowflake);
+  setTimeout(() => snowflake.remove(), 10000);
+}
+setInterval(createSnowflake, 200);
+
+function createStars(count = 50) {
+  for (let i = 0; i < count; i++) {
+    const star = document.createElement('div');
+    star.classList.add('star');
+    star.style.top = Math.random() * 100 + 'vh';
+    star.style.left = Math.random() * 100 + 'vw';
+    star.style.animationDelay = Math.random() * 2 + 's';
+    document.body.appendChild(star);
+  }
+}
+createStars();
+
+function createFallingEmoji() {
+  const emojiList = ['🎁', '🎅', '🍬', '🕯️', '🧦'];
+  const emoji = document.createElement('div');
+  emoji.classList.add('snowflake');
+  emoji.textContent = emojiList[Math.floor(Math.random() * emojiList.length)];
+  emoji.style.left = Math.random() * 100 + 'vw';
+  emoji.style.fontSize = (Math.random() * 18 + 14) + 'px';
+  emoji.style.animationDuration = (Math.random() * 6 + 6) + 's';
+  document.body.appendChild(emoji);
+  setTimeout(() => emoji.remove(), 12000);
+}
+setInterval(createFallingEmoji, 3000);
+
+
+
+
+
+const validUsername = "khalef59";
+const validPassword = "khalef59#";
+
+function checkLogin() {
+  const user = document.getElementById('username').value.trim();
+  const pass = document.getElementById('password').value.trim();
+
+  if (user === validUsername && pass === validPassword) {
+    document.getElementById('login-popup').style.display = 'none';
+    unlockButtons();
+  } else {
+    const msg = document.getElementById('login-message');
+    msg.style.display = 'block';
+  }
+}
+
+function unlockButtons() {
+  const buttons = document.querySelectorAll('.button');
+  buttons.forEach(btn => {
+    if (btn.disabled) {
+      btn.disabled = false;
+      btn.style.opacity = "1";
+      btn.style.cursor = "pointer";
+      btn.style.boxShadow = "";
+      btn.onclick = () => openPopup(parseInt(btn.textContent));
+    }
+  });
+}
+
+
+
+
+</script>
+
+</body>
+</html>
